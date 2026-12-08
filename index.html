@@ -30,7 +30,7 @@
   "name": "Aaharam Mess",
   "url": "https://aaharam-mess.vercel.app/",
   "description": "Home-style South Indian mess in Saibaba Colony, Coimbatore, serving fresh dinner and night tiffin every day from 6 PM to 10 PM.",
-  "image": ["https://aaharam-mess.vercel.app/images/og-image.jpg", "https://aaharam-mess.vercel.app/images/logo.png"],
+  "image": ["https://aaharam-mess.vercel.app/images/og-image.jpg", "https://aaharam-mess.vercel.app/images/real-seating.webp", "https://aaharam-mess.vercel.app/images/real-entrance.webp", "https://aaharam-mess.vercel.app/images/real-counter.webp", "https://aaharam-mess.vercel.app/images/logo.png"],
   "logo": "https://aaharam-mess.vercel.app/images/logo.png",
   "telephone": "+91-93635-56843",
   "servesCuisine": ["South Indian", "Tamil", "Indian"],
@@ -150,6 +150,11 @@
   .about{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
   .about img{border-radius:20px;border:1px solid var(--line)}
   .about p{color:var(--muted)}
+  .place{background:var(--bg2)}
+  .place-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .place figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .place img{aspect-ratio:3/4;object-fit:cover;width:100%}
+  .place figcaption{padding:14px 18px;color:var(--muted);font-size:15px}
   .tagline{font-family:var(--serif);font-size:24px;color:var(--gold);margin-top:18px}
 
   /* menu */
@@ -193,6 +198,8 @@
     .hero .wrap{padding-top:240px;padding-bottom:48px}
     .about,.visit{grid-template-columns:1fr;gap:30px}
     .about img{order:-1}
+    .place-grid{grid-template-columns:1fr 1fr}
+    .place figure:last-child{display:none}
     body{padding-bottom:74px}
     .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 14px;background:rgba(20,12,8,.96);border-top:1px solid var(--line)}
     .mbar .btn{flex:1;justify-content:center}
@@ -283,7 +290,19 @@
         <p>It's an easy, filling dinner for families, students and working people in Saibaba Colony, K K Pudur, R.S. Puram and nearby areas. No fuss, just good food that tastes like home.</p>
         <p class="tagline">Good Food... Good Mood...</p>
       </div>
-      <img src="images/hero.webp" alt="Dinner spread at Aaharam Mess with kuska, paniyaram, chicken gravy, parotta and uthappam" width="1080" height="830" loading="lazy">
+      <img src="images/real-seating.webp" alt="Customers having dinner at the open-air seating of Aaharam Mess, Saibaba Colony, under string lights" width="880" height="1100" loading="lazy">
+    </div>
+  </section>
+
+  <section class="place" id="place">
+    <div class="wrap">
+      <p class="eyebrow">Our place</p>
+      <h2>A busy, happy dinner spot in Saibaba Colony</h2>
+      <div class="place-grid">
+        <figure><img src="images/real-entrance.webp" alt="Lit-up entrance arch of Aaharam Mess on Balasubramaniam Road, Saibaba Colony" width="720" height="960" loading="lazy"><figcaption>Find the lit-up arch on Balasubramaniam Road</figcaption></figure>
+        <figure><img src="images/real-counter.webp" alt="Fresh idly and tiffin being served at the Aaharam Mess counter" width="720" height="960" loading="lazy"><figcaption>Idly and tiffin, fresh off the counter</figcaption></figure>
+        <figure><img src="images/real-dining.webp" alt="Families and friends eating dinner at Aaharam Mess" width="720" height="960" loading="lazy"><figcaption>Open-air seating, every evening 6 to 10 PM</figcaption></figure>
+      </div>
     </div>
   </section>
 
