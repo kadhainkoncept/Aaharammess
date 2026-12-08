@@ -59,25 +59,25 @@
     "url": "https://aaharam-mess.vercel.app/#menu",
     "hasMenuSection": [
       {"@type": "MenuSection", "name": "Idly & Dosa", "hasMenuItem": [
-        {"@type": "MenuItem", "name": "Idly"}, {"@type": "MenuItem", "name": "Plain Dosa"},
-        {"@type": "MenuItem", "name": "Kal Dosa"}, {"@type": "MenuItem", "name": "Egg Dosa"},
-        {"@type": "MenuItem", "name": "Poondu Dosa"}, {"@type": "MenuItem", "name": "Ghee Dosa"},
-        {"@type": "MenuItem", "name": "Podi Dosa"}, {"@type": "MenuItem", "name": "Ghee Podi Dosa"},
-        {"@type": "MenuItem", "name": "Onion Uthappam"}]},
+        {"@type": "MenuItem", "name": "Idly", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Plain Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"},
+        {"@type": "MenuItem", "name": "Kal Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Egg Dosa"},
+        {"@type": "MenuItem", "name": "Poondu Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Ghee Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"},
+        {"@type": "MenuItem", "name": "Podi Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Ghee Podi Dosa", "suitableForDiet": "https://schema.org/VegetarianDiet"},
+        {"@type": "MenuItem", "name": "Onion Uthappam", "suitableForDiet": "https://schema.org/VegetarianDiet"}]},
       {"@type": "MenuSection", "name": "Appam & Paniyaram", "hasMenuItem": [
-        {"@type": "MenuItem", "name": "Appam"}, {"@type": "MenuItem", "name": "Egg Appam"},
-        {"@type": "MenuItem", "name": "Kuzhi Paniyaram"}, {"@type": "MenuItem", "name": "Egg Paniyaram"}]},
+        {"@type": "MenuItem", "name": "Appam", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Egg Appam"},
+        {"@type": "MenuItem", "name": "Kuzhi Paniyaram", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Egg Paniyaram"}]},
       {"@type": "MenuSection", "name": "Parotta & Breads", "hasMenuItem": [
-        {"@type": "MenuItem", "name": "Parotta"}, {"@type": "MenuItem", "name": "Chapathi"},
+        {"@type": "MenuItem", "name": "Parotta", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Chapathi", "suitableForDiet": "https://schema.org/VegetarianDiet"},
         {"@type": "MenuItem", "name": "Kothu Parotta"}, {"@type": "MenuItem", "name": "Egg Kothu Parotta"},
         {"@type": "MenuItem", "name": "Mutta Parotta"}]},
       {"@type": "MenuSection", "name": "Egg & Chicken", "hasMenuItem": [
         {"@type": "MenuItem", "name": "Omelette"}, {"@type": "MenuItem", "name": "Kalakki"},
         {"@type": "MenuItem", "name": "Egg Curry"}, {"@type": "MenuItem", "name": "Chicken Gravy"}]},
       {"@type": "MenuSection", "name": "Rice & Meals", "hasMenuItem": [
-        {"@type": "MenuItem", "name": "Veg Meals"}, {"@type": "MenuItem", "name": "Non-Veg Meals"},
+        {"@type": "MenuItem", "name": "Veg Meals", "suitableForDiet": "https://schema.org/VegetarianDiet"}, {"@type": "MenuItem", "name": "Non-Veg Meals"},
         {"@type": "MenuItem", "name": "Kuska"}, {"@type": "MenuItem", "name": "Gilma Biryani"},
-        {"@type": "MenuItem", "name": "Egg Biryani"}, {"@type": "MenuItem", "name": "Variety Rice"}]}
+        {"@type": "MenuItem", "name": "Egg Biryani"}, {"@type": "MenuItem", "name": "Variety Rice", "suitableForDiet": "https://schema.org/VegetarianDiet"}]}
     ]
   }
 }
@@ -158,13 +158,18 @@
   .tagline{font-family:var(--serif);font-size:24px;color:var(--gold);margin-top:18px}
 
   /* menu */
+  .menu-card li.v::before,.menu-card li.nv::before,.legend span::before{content:"";display:inline-block;width:11px;height:11px;border:1.5px solid;border-radius:2px;margin-right:9px;vertical-align:0;background:radial-gradient(circle,currentColor 0 2.6px,transparent 3px)}
+  .menu-card li.v::before,.legend .v::before{color:#3fa34d}
+  .menu-card li.nv::before,.legend .nv::before{color:#d0453a}
+  .legend{display:flex;gap:22px;font-size:14px;margin-top:10px;color:var(--muted,#bbb)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .menu{background:var(--bg2)}
   .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:34px}
   .menu-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
   .menu-card h3{font-size:21px;color:var(--gold);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
   .menu-card ul{list-style:none;margin:0;padding:0}
   .menu-card li{padding:5px 0;font-size:16px}
-  .menu-card li span{font-size:12px;color:#97c98f;border:1px solid #3d5a37;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .menu-card li span:not(.sr){font-size:12px;color:#97c98f;border:1px solid #3d5a37;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 
   /* visit */
   .visit{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:stretch}
@@ -311,33 +316,34 @@
       <p class="eyebrow">Menu</p>
       <h2>Dinner &amp; night tiffin</h2>
       <p class="muted">Served every day from 6 PM to 10 PM. Dishes can change by day, so ask at the counter for today's specials.</p>
+      <p class="legend"><span class="v">Veg</span><span class="nv">Non-veg (egg / chicken)</span></p>
       <div class="menu-grid">
         <div class="menu-card">
           <h3>Idly &amp; Dosa</h3>
           <ul>
-            <li>Idly</li><li>Plain Dosa</li><li>Kal Dosa</li><li>Egg Dosa</li><li>Poondu Dosa</li>
-            <li>Kalan Dosa</li><li>Ghee Dosa</li><li>Butter Dosa</li><li>Podi Dosa</li><li>Ghee Podi Dosa</li>
-            <li>Uthappam</li><li>Onion Uthappam</li><li>Onion Podi Uthappam</li>
+            <li class="v"><span class="sr">Veg: </span>Idly</li><li class="v"><span class="sr">Veg: </span>Plain Dosa</li><li class="v"><span class="sr">Veg: </span>Kal Dosa</li><li class="nv"><span class="sr">Non-veg: </span>Egg Dosa</li><li class="v"><span class="sr">Veg: </span>Poondu Dosa</li>
+            <li class="v"><span class="sr">Veg: </span>Kalan Dosa</li><li class="v"><span class="sr">Veg: </span>Ghee Dosa</li><li class="v"><span class="sr">Veg: </span>Butter Dosa</li><li class="v"><span class="sr">Veg: </span>Podi Dosa</li><li class="v"><span class="sr">Veg: </span>Ghee Podi Dosa</li>
+            <li class="v"><span class="sr">Veg: </span>Uthappam</li><li class="v"><span class="sr">Veg: </span>Onion Uthappam</li><li class="v"><span class="sr">Veg: </span>Onion Podi Uthappam</li>
           </ul>
         </div>
         <div class="menu-card">
           <h3>Appam &amp; Paniyaram</h3>
-          <ul><li>Appam</li><li>Butter Appam</li><li>Egg Appam</li><li>Kuzhi Paniyaram</li><li>Egg Paniyaram</li></ul>
+          <ul><li class="v"><span class="sr">Veg: </span>Appam</li><li class="v"><span class="sr">Veg: </span>Butter Appam</li><li class="nv"><span class="sr">Non-veg: </span>Egg Appam</li><li class="v"><span class="sr">Veg: </span>Kuzhi Paniyaram</li><li class="nv"><span class="sr">Non-veg: </span>Egg Paniyaram</li></ul>
           <h3 style="margin-top:22px">Parotta &amp; Breads</h3>
-          <ul><li>Chapathi</li><li>Parotta</li><li>Veg Kothu Parotta</li><li>Egg Kothu Parotta</li><li>Kothu Parotta</li><li>Mutta Parotta</li></ul>
+          <ul><li class="v"><span class="sr">Veg: </span>Chapathi</li><li class="v"><span class="sr">Veg: </span>Parotta</li><li class="v"><span class="sr">Veg: </span>Veg Kothu Parotta</li><li class="nv"><span class="sr">Non-veg: </span>Egg Kothu Parotta</li><li class="nv"><span class="sr">Non-veg: </span>Kothu Parotta</li><li class="nv"><span class="sr">Non-veg: </span>Mutta Parotta</li></ul>
         </div>
         <div class="menu-card">
           <h3>Eggs &amp; Chicken</h3>
           <ul>
-            <li>Omelette</li><li>Kalakki</li><li>Half Boil</li><li>Full Boil</li><li>Boiled Egg</li>
-            <li>Egg Burji</li><li>Egg Curry</li><li>Chicken Gravy</li>
+            <li class="nv"><span class="sr">Non-veg: </span>Omelette</li><li class="nv"><span class="sr">Non-veg: </span>Kalakki</li><li class="nv"><span class="sr">Non-veg: </span>Half Boil</li><li class="nv"><span class="sr">Non-veg: </span>Full Boil</li><li class="nv"><span class="sr">Non-veg: </span>Boiled Egg</li>
+            <li class="nv"><span class="sr">Non-veg: </span>Egg Burji</li><li class="nv"><span class="sr">Non-veg: </span>Egg Curry</li><li class="nv"><span class="sr">Non-veg: </span>Chicken Gravy</li>
           </ul>
         </div>
         <div class="menu-card">
           <h3>Rice &amp; Meals</h3>
           <ul>
-            <li>Veg Meals</li><li>Non-Veg Meals</li><li>Variety Rice <span>pick any two</span></li>
-            <li>Kuska</li><li>Gilma Biryani</li><li>Egg Biryani</li>
+            <li class="v"><span class="sr">Veg: </span>Veg Meals</li><li class="nv"><span class="sr">Non-veg: </span>Non-Veg Meals</li><li class="v"><span class="sr">Veg: </span>Variety Rice <span>pick any two</span></li>
+            <li class="nv"><span class="sr">Non-veg: </span>Kuska</li><li class="nv"><span class="sr">Non-veg: </span>Gilma Biryani</li><li class="nv"><span class="sr">Non-veg: </span>Egg Biryani</li>
           </ul>
         </div>
       </div>
